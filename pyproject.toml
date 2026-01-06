@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my_cool_package"
+version = "0.1.0"
+description = "A simple example package"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  {name = "Your Name", email = "you@example.com"},
+]
+dependencies = [
+    "scipy>=1.12.0",
+    "matplotlib>=3.10.0",
+    "numpy>=1.26.0",
+    "numpy-quaternion"
+]
+
+# This automatically finds your source code package
+[tool.setuptools.packages.find]
+where = ["."]
