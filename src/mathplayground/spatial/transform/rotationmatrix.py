@@ -9,7 +9,7 @@ from numpy.typing import NDArray
 
 @dataclass(frozen=True)
 class RotationMatrix:
-    
+
     matrix: NDArray[np.floating]
 
     @classmethod
@@ -30,7 +30,7 @@ class RotationMatrix:
 
     @classmethod
     def from_quaternion(cls, quaternion: NDArray[np.floating]) -> RotationMatrix:
-        raise NotImplementedError, "not implemented yet"
+        raise NotImplementedError("Not implemented yet")
         # TODO: implement
 
     @classmethod
@@ -67,7 +67,7 @@ class RotationMatrix:
                     t * axis_vec[0] * axis_vec[2] - s * axis_vec[1],
                     t * axis_vec[1] * axis_vec[2] + s * axis_vec[0],
                     t * np.square(axis_vec[2]) + c,
-                ]
+                ],
             ]
         )
 
@@ -75,4 +75,3 @@ class RotationMatrix:
 
     def __matmul__(self, other: RotationMatrix) -> RotationMatrix:
         return RotationMatrix(self.matrix @ other.matrix)
-    
