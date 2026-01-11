@@ -10,8 +10,7 @@ from scipy.spatial.transform import RigidTransform, Rotation
 
 from mathplayground.spatial.transform.quaternion import Quaternion
 from mathplayground.spatial.transform.rotationmatrix import RotationMatrix
-from mathplayground.spatial.transform.transformationmatrix import \
-    TransformationMatrix
+from mathplayground.spatial.transform.transformationmatrix import TransformationMatrix
 
 
 def plot_frame(ax, frame: NDArray, color):
@@ -93,15 +92,36 @@ def main():
     print()
     print(f"rm_2: {rm_2}")
     print(f"r2: {r2.as_matrix()}")
-
+    print()
     assert np.allclose(
         rm_1.matrix, r1.as_matrix()
     ), f"rotation matrices are not equal rm_1: {rm_1}, r1: {r1.as_matrix()}"
 
-    # t2 in t1 frame
-    t1t2_m = rg_t2.inverse().dot(rg_t1)
+    # t2 in t1 frame (quaternion)
 
-    t1t2_q = 
+    qm2_inv = qm2.inverse()
+    qm1_in_2 = qm2_inv * qm1
+
+    qq2_inv = qq2.conjugate() / np.power(np.linalg.norm(qq2), 2)
+    qq1_in_2 = qq2_inv * qq1
+
+    print(f"qm2_inv: {qm2_inv}")
+    print(f"qq2_inv: {qq2_inv}")
+    print(f"qm1_in_2: {qm1_in_2}")
+    print(f"qq1_in_2: {qq1_in_2}")
+    print()
+
+    assert np.allclose(
+        qm2_inv.as_numpy(), qq2_inv.as_numpy()
+    ), f"quaternions are not equal qm2_inv: {qm2_inv}, qq2_inv: {qq2_inv}"
+    assert np.allclose(
+        qm1_in_2.as_numpy(), qq1_in_2.as_numpy()
+    ), f"quaternions are not equal qm1_in_2: {qm1_in_2}, qq1_in_2: {qq1_in_2}"
+
+    t1_in_t2_t = qm1_in_2.rotate_vector(())
+
+    # t2 in t1 frame (rotation matrix)
+    t1_in_t2_m = rg_t2.inverse().dot(rg_t1)
 
 
 if __name__ == "__main__":
